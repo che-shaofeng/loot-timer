@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 物资刷新计时器
 
-## Getting Started
+多人共享的游戏物资点刷新倒计时网页：账号登录、组队/好友、每个物资点可自定义冷却时长，队友实时看到「已摸」状态与倒计时。
 
-First, run the development server:
+## 技术栈
+
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Supabase（Auth + Postgres + Realtime）
+
+## 本地启动
+
+1. 在 [Supabase](https://supabase.com) 新建项目。
+2. 打开 SQL Editor，执行 [`supabase/migrations/001_initial.sql`](supabase/migrations/001_initial.sql)。
+3. 在 Authentication → Providers 中启用 Email；若只想本地快速试用，可关闭「Confirm email」。
+4. 复制项目 URL 与 anon key：
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+填写：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. 安装依赖并启动：
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+浏览器打开 `http://localhost:3000`。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 使用说明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. 注册/登录并设置显示名。
+2. 创建队伍或输入邀请码加入；可复制邀请链接发给队友。
+3. 在队伍页添加物资点并设置刷新时长，点击卡片标记「已摸」。
+4. 冷却中卡片为红色并显示倒计时；到点后恢复绿色。
+5. 在好友页按显示名添加好友，可在队伍页邀请好友入队。
 
-## Deploy on Vercel
+## 部署
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 前端：Vercel，配置同上环境变量。
+- 数据库与 Realtime：使用同一 Supabase 项目即可。
